@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korean to Romanization Converter (Revised Romanization) | Korean Tools</title>
+<meta name="description" content="Free Hangul to Roman letters converter following South Korea's Revised Romanization rules: final consonants, liaison, assimilation and the ㄹ rules. Runs in your browser; nothing is sent or stored.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;margin:0;color:#1f2933;background:#f7f8fa;line-height:1.6}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding-top:24px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.card{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:16px;margin:16px 0}
+textarea{width:100%;box-sizing:border-box;font-size:1.1rem;padding:10px;border:1px solid #b8c0cc;border-radius:8px;min-height:90px;font-family:inherit}
+#out{background:#eef3fb;border-radius:8px;padding:12px;font-size:1.2rem;min-height:2.4em;white-space:pre-wrap;word-break:break-word}
+label{display:inline-block;margin:8px 16px 8px 0}
+button{font-size:.95rem;padding:6px 12px;margin:3px 3px 3px 0;border:1px solid #8aa0c0;background:#fff;border-radius:6px;cursor:pointer}
+button:hover{background:#e8eefb}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #dde1e6;padding:5px 8px;text-align:left}
+th{background:#f0f2f5}
+h2{font-size:1.25rem;margin-top:28px}
+.small{font-size:.9rem;color:#52606d}
+footer{padding-bottom:32px}
+@media (max-width:480px){h1{font-size:1.35rem}th,td{padding:4px 5px;font-size:.88rem}}
+</style>
+</head>
+<body>
+<header>
+<h1>Korean to Romanization Converter</h1>
+<p>Type or paste Hangul and get the Roman-letter spelling under South Korea's Revised Romanization (2000), including sound changes such as <em>같이 → gachi</em> and <em>신라 → Silla</em>.</p>
+</header>
+<main>
+<section class="card" aria-label="Converter">
+<label for="inp"><strong>Hangul text</strong></label>
+<textarea id="inp" lang="ko" placeholder="예: 학교, 신라, 종로, 같이, 좋고">종로 신라 같이 좋고</textarea>
+<div>
+<label><input type="checkbox" id="cap"> Capitalize each word</label>
+<label><input type="checkbox" id="hy"> Hyphen before vowel-initial syllables (e.g. Jung-ang)</label>
+</div>
+<p><strong>Romanization</strong></p>
+<div id="out" aria-live="polite"></div>
+<button id="copy" type="button">Copy result</button>
+<span id="msg" class="small"></span>
+<p class="small">Try: <span id="ex"></span></p>
+<p class="small">Everything runs in your browser. Your text is not sent anywhere or stored, and this page uses no cookies or analytics.</p>
+</section>
+
+<article>
+<h2>How the conversion works</h2>
+<p>The Revised Romanization of Korean is the official system published by South Korea's Ministry of Culture, Sports and Tourism (notice 2000-8; the National Institute of Korean Language maintains the rules). It writes Korean <em>as it is pronounced</em>, so spelling and sound changes both matter. This tool applies these rules to each space-separated word:</p>
+<ol>
+<li><strong>Vowels and consonants.</strong> ㅏ a, ㅓ eo, ㅗ o, ㅜ u, ㅡ eu, ㅣ i, ㅢ ui. At the start of a syllable ㄱ g, ㄷ d, ㅂ b, ㅈ j; ㅋ k, ㅌ t, ㅍ p, ㅊ ch; ㅅ s, ㅎ h, ㄴ n, ㅁ m, ㄹ r.</li>
+<li><strong>Final consonants (batchim).</strong> At the end of a word or before a consonant, a final consonant is reduced to one of seven sounds: k, n, t, l, m, p, ng. So 옷 → <em>ot</em>, 꽃 → <em>kkot</em>, 부엌 → <em>bueok</em>, 닭 → <em>dak</em>, 값 → <em>gap</em>.</li>
+<li><strong>Liaison.</strong> Before a vowel-initial syllable (ㅇ) the final sound moves forward: 먹어 → <em>meogeo</em>, 값이 → <em>gapsi</em>, 읽어 → <em>ilgeo</em>. A final ㅎ becomes silent: 좋아 → <em>joa</em>. ㄷ or ㅌ before 이 become j or ch: 굳이 → <em>guji</em>, 같이 → <em>gachi</em>.</li>
+<li><strong>Nasal assimilation.</strong> ㄱ, ㄷ, ㅂ before ㄴ, ㅁ become ng, n, m: 백마 → <em>baengma</em>, 옛날 → <em>yennal</em>, 국물 → <em>gungmul</em>.</li>
+<li><strong>The ㄹ rules.</strong> Between vowels ㄹ is <em>r</em> (구리 Guri); before a consonant or at the end it is <em>l</em> (물 mul). ㄴ+ㄹ and ㄹ+ㄴ become <em>ll</em>: 신라 → <em>Silla</em>, 설날 → <em>Seollal</em>, 별내 → <em>Byeollae</em>. After ㅁ, ㅇ, ㄱ or ㅂ the ㄹ sounds like ㄴ: 종로 → <em>Jongno</em>, 독립 → <em>Dongnip</em>, 왕십리 → <em>Wangsimni</em>.</li>
+<li><strong>Aspiration with ㅎ.</strong> ㅎ next to ㄱ, ㄷ, ㅈ gives k, t, ch: 좋고 → <em>joko</em>, 놓다 → <em>nota</em>, 낳지 → <em>nachi</em>.</li>
+<li><strong>Not reflected.</strong> Tensing of ㄱ, ㄷ, ㅂ, ㅅ, ㅈ is not written: 학교 → <em>hakgyo</em> (pronounced closer to "hak-kkyo"), 압구정 → <em>Apgujeong</em>.</li>
+</ol>
+
+<h2>Examples</h2>
+<table>
+<tr><th>Hangul</th><th>Romanization</th><th>Rule</th></tr>
+<tr><td>학교</td><td>hakgyo</td><td>tensing not written</td></tr>
+<tr><td>신라</td><td>Silla</td><td>ㄴ+ㄹ → ll</td></tr>
+<tr><td>종로</td><td>Jongno</td><td>ㄹ after ㅇ → n</td></tr>
+<tr><td>같이</td><td>gachi</td><td>ㅌ+이 → chi</td></tr>
+<tr><td>좋고</td><td>joko</td><td>ㅎ+ㄱ → k</td></tr>
+<tr><td>백마</td><td>baengma</td><td>nasal assimilation</td></tr>
+<tr><td>값이</td><td>gapsi</td><td>liaison from a cluster</td></tr>
+<tr><td>광희문</td><td>Gwanghuimun</td><td>ㅢ is always ui</td></tr>
+</table>
+
+<h2>Limits you should know about</h2>
+<ul>
+<li>This is a rule-based converter with no dictionary. Real pronunciation sometimes depends on the word, so a few results can differ from the standard form. Examples: inserted ㄴ sounds in compounds such as 학여울 (<em>Hangnyeoul</em> officially), some ㄴ+ㄹ words, and the choice between ㅂ+ㅎ spelled <em>ph</em> (집현전 <em>Jiphyeonjeon</em>) or aspirated (잡혀 <em>japyeo</em>). A small built-in list covers only a few n+n words like 신문로.</li>
+<li>Sound changes are applied inside each space-separated word, not across words.</li>
+<li>Personal names: people may keep their own spelling, so use official documents, such as a passport, for names.</li>
+<li>Text that is not Hangul syllables (Latin letters, numbers, punctuation) is left unchanged.</li>
+</ul>
+<p class="small">Rules summary written by us from the published Revised Romanization of Korean (Ministry of Culture, Sports and Tourism, notice 2000-8). Check the National Institute of Korean Language for the full official text.</p>
+</article>
+</main>
+<footer class="small">
+<p>Korean Tools by DPC (Digital Pioneer Company). Free to use. The converter's automated tests (119 cases) were run before publishing.</p>
+</footer>
+<script src="romanize.js"></script>
+<script>
+(function(){
+  var inp=document.getElementById('inp'),out=document.getElementById('out'),cap=document.getElementById('cap'),hy=document.getElementById('hy'),msg=document.getElementById('msg');
+  function run(){out.textContent=KoreanRomanizer.romanize(inp.value,{capitalize:cap.checked,hyphen:hy.checked});msg.textContent='';}
+  inp.addEventListener('input',run);cap.addEventListener('change',run);hy.addEventListener('change',run);
+  var ex=['학교','신라','종로','같이','좋고','독립','값이','한국어'],box=document.getElementById('ex');
+  ex.forEach(function(w){var b=document.createElement('button');b.type='button';b.textContent=w;b.addEventListener('click',function(){inp.value=w;run();});box.appendChild(b);});
+  document.getElementById('copy').addEventListener('click',function(){
+    var t=out.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){msg.textContent='Copied.';},function(){msg.textContent='Copy failed. Select the text and copy it.';});}
+    else{msg.textContent='Select the text and copy it.';}
+  });
+  run();
+})();
+</script>
+</body>
+</html>
