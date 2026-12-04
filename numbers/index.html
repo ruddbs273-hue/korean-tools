@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korean Numbers Converter: Sino-Korean, Native Korean, Prices, Dates, Time | Korean Tools</title>
+<meta name="description" content="Free Korean number reader. Turn digits into Korean words: Sino-Korean (일이삼) and native (하나둘셋) numbers, counters, prices in won, dates and times, with romanization. Runs in your browser; nothing is sent or stored.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;margin:0;color:#1f2933;background:#f7f8fa;line-height:1.6}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding-top:24px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.card{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:16px;margin:16px 0}
+input[type=text],select{font-size:1.05rem;padding:8px 10px;border:1px solid #b8c0cc;border-radius:8px;font-family:inherit;box-sizing:border-box;max-width:100%}
+input.w{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
+.row>div{flex:1 1 120px}
+label{display:block;margin:6px 0 2px;font-weight:600;font-size:.95rem}
+label.inl{display:inline-block;font-weight:400;margin-right:14px}
+.tabs button{font-size:.95rem;padding:7px 12px;margin:3px 3px 3px 0;border:1px solid #8aa0c0;background:#fff;border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#2f5aa8;color:#fff;border-color:#2f5aa8}
+.tabs button:hover{background:#e8eefb}
+.tabs button[aria-pressed=true]:hover{background:#2f5aa8}
+button.s{font-size:.9rem;padding:4px 10px;margin:3px 3px 3px 0;border:1px solid #8aa0c0;background:#fff;border-radius:6px;cursor:pointer}
+button.s:hover{background:#e8eefb}
+.res{background:#eef3fb;border-radius:8px;padding:10px 12px;margin:10px 0}
+.res .lab{font-size:.85rem;color:#52606d}
+.res .ko{font-size:1.4rem;font-weight:600;word-break:keep-all}
+.res .rm{font-size:1.05rem;color:#34445a;word-break:break-word}
+.res .nt{font-size:.88rem;color:#52606d}
+.err{color:#a33;background:#fdeeee;border-radius:8px;padding:8px 12px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #dde1e6;padding:5px 8px;text-align:left}
+th{background:#f0f2f5}
+h2{font-size:1.25rem;margin-top:28px}
+h3{font-size:1.05rem;margin-top:20px}
+.small{font-size:.9rem;color:#52606d}
+footer{padding-bottom:32px}
+.hide{display:none}
+@media (max-width:480px){h1{font-size:1.35rem}th,td{padding:4px 5px;font-size:.88rem}}
+</style>
+</head>
+<body>
+<header>
+<h1>Korean Numbers Converter</h1>
+<p>Type a number and see how to say it in Korean: <strong>Sino-Korean</strong> (일, 이, 삼…) or <strong>native Korean</strong> (하나, 둘, 셋…), with the right counter, prices in won, dates, clock times and phone-number style digits. Every answer comes with Roman letters.</p>
+</header>
+<main>
+<section class="card" aria-label="Converter">
+<div class="tabs" id="tabs" role="group" aria-label="Choose what to read"></div>
+
+<div id="p-number" class="panel">
+<label for="n-in">Number (whole number, commas allowed)</label>
+<input type="text" id="n-in" class="w" inputmode="numeric" value="2026" autocomplete="off">
+</div>
+<div id="p-counter" class="panel hide">
+<div class="row">
+<div><label for="c-in">How many?</label><input type="text" id="c-in" class="w" inputmode="numeric" value="3" autocomplete="off"></div>
+<div><label for="c-sel">Counter (what are you counting?)</label><select id="c-sel" class="w"></select></div>
+</div>
+</div>
+<div id="p-price" class="panel hide">
+<label for="p-in">Price in won (₩)</label>
+<input type="text" id="p-in" class="w" inputmode="numeric" value="15000" autocomplete="off">
+</div>
+<div id="p-date" class="panel hide">
+<div class="row">
+<div><label for="d-y">Year (optional)</label><input type="text" id="d-y" class="w" inputmode="numeric" value="2026" autocomplete="off"></div>
+<div><label for="d-m">Month</label><input type="text" id="d-m" class="w" inputmode="numeric" value="12" autocomplete="off"></div>
+<div><label for="d-d">Day</label><input type="text" id="d-d" class="w" inputmode="numeric" value="4" autocomplete="off"></div>
+</div>
+</div>
+<div id="p-time" class="panel hide">
+<div class="row">
+<div><label for="t-h">Hour (0-23, 24-hour clock)</label><input type="text" id="t-h" class="w" inputmode="numeric" value="15" autocomplete="off"></div>
+<div><label for="t-m">Minute (0-59)</label><input type="text" id="t-m" class="w" inputmode="numeric" value="30" autocomplete="off"></div>
+</div>
+</div>
+<div id="p-digits" class="panel hide">
+<label for="g-in">Digits one by one (phone, room, bus, passport numbers)</label>
+<input type="text" id="g-in" class="w" inputmode="tel" value="010-1234-5678" autocomplete="off">
+<div><label class="inl"><input type="radio" name="zero" value="gong" checked> 0 as 공 (phone numbers)</label><label class="inl"><input type="radio" name="zero" value="yeong"> 0 as 영 (math, scores)</label></div>
+</div>
+
+<p class="small">Try: <span id="ex"></span></p>
+<div id="out" aria-live="polite"></div>
+<button id="copy" class="s" type="button">Copy Korean</button>
+<span id="msg" class="small"></span>
+<p class="small">Everything runs in your browser. This page's code does not send or store what you type, and it uses no cookies or analytics. (Like any website, the host may keep ordinary access logs.)</p>
+</section>
+
+<article>
+<h2>Two number systems, one rule of thumb</h2>
+<p>Korean has two full sets of numbers. You need both, and which one you use depends on the word that comes after the number.</p>
+<table>
+<tr><th></th><th>Sino-Korean (한자어 수)</th><th>Native Korean (고유어 수)</th></tr>
+<tr><td>1–10</td><td>일 이 삼 사 오 육 칠 팔 구 십</td><td>하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열</td></tr>
+<tr><td>Tens</td><td>이십 삼십 사십 …</td><td>스물 서른 마흔 쉰 예순 일흔 여든 아흔</td></tr>
+<tr><td>Goes up to</td><td>Any size (백, 천, 만, 억, 조)</td><td>Normally 99</td></tr>
+<tr><td>Used for</td><td>Money, dates, minutes and seconds, phone numbers, floors, addresses, math, 100 and up</td><td>Counting things and people, age (살), hours on the clock, how many times (번), durations in hours and months (시간, 달)</td></tr>
+</table>
+<p><strong>Quick memory trick:</strong> the clock uses both. 3:30 is <em>세 시 삼십 분</em>: native for the hour (세 시), Sino-Korean for the minutes (삼십 분).</p>
+
+<h2>How the converter works</h2>
+<h3>Sino-Korean numbers</h3>
+<ul>
+<li>Digits are read in groups of four, with the units 만 (10,000), 억 (10⁸), 조 (10¹²) and 경 (10¹⁶). So 123,456 is <em>십이만 삼천사백오십육</em>.</li>
+<li>일 (1) is dropped before 십, 백 and 천: 10 is 십, 100 is 백, 1,000 is 천. It is also dropped before 만 (10,000 is 만), but kept before 억 and 조 (일억, 일조).</li>
+<li>Zeros are skipped: 3,050 is 삼천오십.</li>
+<li>Spacing follows the standard rule of writing a space after each 만, 억, 조 group: 만 이천삼백사십오.</li>
+</ul>
+<h3>Native Korean numbers</h3>
+<ul>
+<li>Standalone: 하나, 둘, 셋, 넷. Before a counter, 1, 2, 3, 4 and 20 change shape: 한 개, 두 명, 세 잔, 네 병, 스무 살. The same happens inside bigger numbers: 열한 개, 스물두 명.</li>
+<li>Above 99, Koreans switch to Sino-Korean numbers (백 개), and this tool does the same.</li>
+<li>Some counters still prefer older forms of 3 and 4, such as 석 장 / 넉 잔. This tool uses the standard forms 세 and 네, which are always understood.</li>
+</ul>
+<h3>Counters</h3>
+<p>Pick a counter and the tool chooses the right system. Examples: 개 (things), 명 (people), 살 (age), 마리 (animals), 병 and 잔 (bottles and glasses), 권 (books), 장 (tickets and sheets), 원 (won), 층 (floors), 분 and 초 (minutes and seconds), 박 and 일 (nights and days of a trip: 이 박 삼 일).</p>
+<p>Watch out for words that look alike: 번 as <em>times</em> is native (한 번, 두 번) but 번 as a <em>number label</em> is Sino-Korean (삼 번 출구, exit No. 3). 달 (months, native: 한 달) is different from 개월 (months, Sino: 삼 개월), and 시간 (hours, native: 두 시간) is different from 시 (clock hour).</p>
+
+<h3>Prices</h3>
+<p>Prices use Sino-Korean numbers plus 원: 천 원 (1,000), 만 원 (10,000), 만 오천 원 (15,000), 백이십오만 원 (1,250,000). Write 만 원, not 일만 원. The currency name 원 is usually written with a space in careful writing and without one on price tags; both are understood.</p>
+
+<h3>Dates</h3>
+<p>Dates go from big to small: year, month, day. Each is Sino-Korean plus 년, 월, 일: 2026-12-04 is <em>이천이십육 년 십이 월 사 일</em>. Two months are irregular: June is <em>유월</em> (not 육월) and October is <em>시월</em> (not 십월). The tool also tells you the weekday when you give a year. For the first ten days of a month, Koreans also use native day-count words such as 하루, 이틀, 사흘; these mean "one day, two days, three days", for example when talking about the length of a trip, not the date.</p>
+
+<h3>Times</h3>
+<p>Hours use native numbers + 시, minutes use Sino-Korean numbers + 분. 오전 is a.m. and 오후 is p.m. and they come first. 30 minutes can be 삼십 분 or 반 (half). On the hour you may add 정각 (exactly). Noon is 정오 and midnight is 자정. Broadcasts, timetables and the military use the 24-hour clock with native hours: 열다섯 시 삼십 분.</p>
+
+<h3>Digit by digit</h3>
+<p>Phone numbers, room numbers, bus numbers and ID numbers are read digit by digit with Sino-Korean digits. Zero is usually <em>공</em> in phone numbers and <em>영</em> in math and scores. In fast speech neighbouring digits run together, for example 일이 sounds like "iri".</p>
+
+<h2>Romanization notes</h2>
+<p>The Roman letters follow South Korea's Revised Romanization (Ministry of Culture, Sports and Tourism, notice 2000-8) and are applied to how the numbers <em>sound</em>, not only how they are written. A few number words change sound inside a number, and the tool handles these:</p>
+<table>
+<tr><th>Written</th><th>Spoken</th><th>Romanization</th></tr>
+<tr><td>십육 (16)</td><td>[심뉵]</td><td>simnyuk</td></tr>
+<tr><td>백육 (106)</td><td>[뱅뉵]</td><td>baengnyuk</td></tr>
+<tr><td>열여섯 (16)</td><td>[열려섣]</td><td>yeollyeoseot</td></tr>
+<tr><td>서른일곱 (37)</td><td>[서른닐곱]</td><td>seoreunnilgop</td></tr>
+<tr><td>십일 (11)</td><td>[시빌]</td><td>sibil</td></tr>
+<tr><td>유월 + 육 일</td><td>[유월 유길]</td><td>yuwol yugil</td></tr>
+</table>
+
+<h2>Limits you should know about</h2>
+<ul>
+<li>Whole numbers only, up to 20 digits (the phone-number tab accepts up to 40 digits). There are no decimals, fractions or negative numbers.</li>
+<li>Sound changes are applied inside each number-plus-counter chunk (for example 오천 원 is treated as chunks 오천 and 원), not across the spaces between chunks. In real speech the chunks usually run together, so 만 오천 원 is often said as one stream.</li>
+<li>The romanization follows the written spelling and the sound changes listed above. It does not model every spoken detail. For example, the tensing of sounds (십팔 is said closer to "sip-pal"), or a soft ㅎ in 열하나, are not shown.</li>
+<li>Counters have exceptions in daily speech (such as 석 장 and 넉 잔). This tool gives the standard forms.</li>
+<li>Large numbers are written with spaces by 만 group. Some writers leave the spaces out; both appear in print.</li>
+<li>Weekdays are calculated with the Gregorian calendar, for years 1–9999. Korean lunar dates are not supported.</li>
+</ul>
+<p class="small">Rules summary written by us from standard Korean grammar references and the published Revised Romanization of Korean. Check the National Institute of Korean Language (국립국어원) for the official wording.</p>
+</article>
+</main>
+<footer class="small">
+<p>Korean Tools by DPC (Digital Pioneer Company). Free to use. The converter's automated tests (278 cases) were run before publishing.</p>
+</footer>
+<script src="romanize.js"></script>
+<script src="numbers.js"></script>
+<script>
+(function(){
+  var K=KoreanNumbers;
+  var modes=[['number','Number'],['counter','Counter'],['price','Price (won)'],['date','Date'],['time','Time'],['digits','Digits / phone']];
+  var examples={number:['16','100','2026','10000','123456789'],counter:['3|개','2|명','25|살','2|박','1|번-times'],price:['1000','15000','99900','1250000'],date:['2026|6|6','2026|10|3','2026|12|25'],time:['9|0','15|30','0|0','12|0'],digits:['010-1234-5678','702','02-123-4567']};
+  var mode='number',lastKo='';
+  var tabs=document.getElementById('tabs'),out=document.getElementById('out'),msg=document.getElementById('msg'),ex=document.getElementById('ex');
+  function $(id){return document.getElementById(id);}
+  var sel=$('c-sel');
+  K.COUNTERS.forEach(function(c){var o=document.createElement('option');o.value=K.counterId(c);o.textContent=c.k+' – '+c.en+' ('+(c.sys==='native'?'native':'Sino')+')';sel.appendChild(o);});
+  sel.value='개';
+  function res(label,ko,rm,note){
+    var d=document.createElement('div');d.className='res';
+    var a=document.createElement('div');a.className='lab';a.textContent=label;d.appendChild(a);
+    var b=document.createElement('div');b.className='ko';b.lang='ko';b.textContent=ko;d.appendChild(b);
+    if(rm){var c=document.createElement('div');c.className='rm';c.textContent=rm;d.appendChild(c);}
+    if(note){var e=document.createElement('div');e.className='nt';e.textContent=note;d.appendChild(e);}
+    out.appendChild(d);
+  }
+  function run(){
+    out.textContent='';msg.textContent='';lastKo='';
+    var kos=[];
+    try{
+      if(mode==='number'){
+        var r=K.readNumber($('n-in').value);
+        res('Sino-Korean (money, dates, phone, 100+)',r.sino.hangul,r.sino.rom);kos.push(r.sino.hangul);
+        if(r.native){
+          res('Native Korean, on its own',r.native.hangul,r.native.rom);kos.push(r.native.hangul);
+          if(r.native.beforeCounter!==r.native.hangul)res('Native Korean, before a counter',r.native.beforeCounter,r.native.beforeCounterRom,'Example: '+r.native.beforeCounter+' 개 (items). Use the Counter tab for the full phrase.');
+        } else res('Native Korean','—','','Native numbers are normally used for 1 to 99 only.');
+      } else if(mode==='counter'){
+        var c=K.counter($('c-in').value,sel.value);
+        res((c.system==='native'?'Native':'Sino-Korean')+' number + counter',c.hangul,c.rom,c.note);kos.push(c.hangul);
+      } else if(mode==='price'){
+        var p=K.price($('p-in').value);
+        res('Price',p.hangul,p.rom,'Sino-Korean number + 원 (won).');kos.push(p.hangul);
+      } else if(mode==='date'){
+        var d=K.date($('d-y').value.trim(),$('d-m').value,$('d-d').value);
+        res('Date',d.hangul,d.rom);kos.push(d.hangul);
+        if(d.weekday)res('Weekday',d.weekday.ko,d.weekday.rom,d.weekday.en);
+        if(d.nativeDay)res('For a length of time only, NOT the date',d.nativeDay.hangul,d.nativeDay.rom,'Means "this many days", not the date.');
+      } else if(mode==='time'){
+        var t=K.time($('t-h').value,$('t-m').value);
+        res('Time (12-hour, everyday speech)',t.hangul,t.rom);kos.push(t.hangul);
+        t.alt.forEach(function(a){res('Also: '+a.label,a.hangul,a.rom);});
+        res('24-hour style (timetables, broadcasts)',t.h24.hangul,t.h24.rom);
+      } else {
+        var z=document.querySelector('input[name=zero]:checked').value;
+        var g=K.digits($('g-in').value,z);
+        res('Digit by digit',g.hangul,g.rom,'Romanization is shown digit by digit; in fast speech neighbouring digits link together.');kos.push(g.hangul);
+      }
+    }catch(e){
+      var m=document.createElement('div');m.className='err';m.textContent=e.message;out.appendChild(m);
+    }
+    lastKo=kos.join('\n');
+  }
+  function show(m){
+    mode=m;
+    modes.forEach(function(x){$('p-'+x[0]).classList.toggle('hide',x[0]!==m);});
+    Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false');});
+    ex.textContent='';
+    examples[m].forEach(function(s){
+      var b=document.createElement('button');b.type='button';b.className='s';
+      var parts=s.split('|');
+      b.textContent=m==='counter'?parts[0]+' '+parts[1].split('-')[0]:(m==='date'?parts.join('/'):(m==='time'?parts[0]+':'+(parts[1].length<2?'0'+parts[1]:parts[1]):s));
+      b.addEventListener('click',function(){
+        if(m==='number')$('n-in').value=s;
+        else if(m==='counter'){$('c-in').value=parts[0];sel.value=parts[1];}
+        else if(m==='price')$('p-in').value=s;
+        else if(m==='date'){$('d-y').value=parts[0];$('d-m').value=parts[1];$('d-d').value=parts[2];}
+        else if(m==='time'){$('t-h').value=parts[0];$('t-m').value=parts[1];}
+        else $('g-in').value=s;
+        run();
+      });
+      ex.appendChild(b);
+    });
+    run();
+  }
+  modes.forEach(function(x){var b=document.createElement('button');b.type='button';b.dataset.m=x[0];b.textContent=x[1];b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){show(x[0]);});tabs.appendChild(b);});
+  ['n-in','c-in','p-in','d-y','d-m','d-d','t-h','t-m','g-in'].forEach(function(id){$(id).addEventListener('input',run);});
+  sel.addEventListener('change',run);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=zero]'),function(r){r.addEventListener('change',run);});
+  $('copy').addEventListener('click',function(){
+    if(!lastKo){msg.textContent='Nothing to copy.';return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastKo).then(function(){msg.textContent='Copied.';},function(){msg.textContent='Copy failed. Select the text and copy it.';});}
+    else{msg.textContent='Select the text and copy it.';}
+  });
+  show('number');
+})();
+</script>
+</body>
+</html>
